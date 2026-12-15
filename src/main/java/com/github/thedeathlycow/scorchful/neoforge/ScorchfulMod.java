@@ -9,6 +9,7 @@ import com.github.thedeathlycow.scorchful.datagen.generator.ClimateBiomeTagGener
 import com.github.thedeathlycow.scorchful.datagen.generator.ItemTagGenerator;
 import com.github.thedeathlycow.scorchful.registry.SItemGroups;
 import com.github.thedeathlycow.scorchful.registry.SItems;
+import com.github.thedeathlycow.scorchful.registry.SPointsOfInterest;
 import dev.ghen.thirst.content.purity.ContainerWithPurity;
 import dev.ghen.thirst.foundation.common.event.RegisterThirstValueEvent;
 import net.minecraft.core.HolderLookup;
@@ -31,6 +32,7 @@ public class ScorchfulMod {
 
         NeoForge.EVENT_BUS.addListener(ScorchfulMod::onTick);
         modBus.addListener(ScorchfulMod::runDatagen);
+        modBus.addListener(SPointsOfInterest::extendPoiTypes);
 
         if (ScorchfulIntegrations.isThirstWasTakenLoaded()) {
             NeoForge.EVENT_BUS.addListener(ScorchfulMod::registerDrinks);

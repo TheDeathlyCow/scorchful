@@ -4,27 +4,21 @@ import com.github.thedeathlycow.scorchful.Scorchful;
 import com.github.thedeathlycow.scorchful.block.SandCauldronBehaviours;
 import com.github.thedeathlycow.scorchful.block.SandCauldronBlock;
 import com.github.thedeathlycow.scorchful.block.SandPileBlock;
-import com.github.thedeathlycow.scorchful.mixin.accessor.PointOfInterestTypeAccessor;
 import com.github.thedeathlycow.scorchful.registry.SBlocks;
 import com.github.thedeathlycow.scorchful.registry.SItems;
 import com.github.thedeathlycow.scorchful.registry.SPointsOfInterest;
 import com.github.thedeathlycow.scorchful.server.SandAccumulation;
 import com.github.thedeathlycow.scorchful.server.Sandstorms;
-import com.google.common.collect.ImmutableSet;
 import dev.yumi.mc.core.api.ModContainer;
 import dev.yumi.mc.core.api.YumiMods;
 import dev.yumi.mc.core.api.entrypoint.ModInitializer;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.hibiscus.naturespirit.registration.NSBlocks;
-import net.minecraft.core.Holder;
 import net.minecraft.core.cauldron.CauldronInteraction;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.ai.village.poi.PoiType;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -96,20 +90,8 @@ public class NaturesSpiritPatch implements ModInitializer {
                 )
         );
 
-        Holder<PoiType> leatherWorkerPOI = BuiltInRegistries.POINT_OF_INTEREST_TYPE
-                .getHolder(PoiTypes.LEATHERWORKER)
-                .orElseThrow();
-
         Set<BlockState> blockStates = new HashSet<>(pinkSandCauldronBlock.getStateDefinition().getPossibleStates());
-
-        ((PointOfInterestTypeAccessor) (Object) leatherWorkerPOI.value()).scorchful$setBlockStates(
-                ImmutableSet.<BlockState>builder()
-                        .addAll(leatherWorkerPOI.value().matchingStates())
-                        .addAll(blockStates)
-                        .build()
-        );
-
-        SPointsOfInterest.registerStates(leatherWorkerPOI, blockStates);
+        SPointsOfInterest.addLeatherworkerStates(blockStates);
     }
 
     private static CauldronInteraction.InteractionMap getPinkSandCauldronBehavior() {

@@ -2,7 +2,6 @@ package com.github.thedeathlycow.scorchful.registry;
 
 import com.github.thedeathlycow.scorchful.Scorchful;
 import com.github.thedeathlycow.scorchful.block.*;
-import com.github.thedeathlycow.scorchful.mixin.accessor.PointOfInterestTypeAccessor;
 import com.github.thedeathlycow.scorchful.server.Sandstorms;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.core.Registry;
