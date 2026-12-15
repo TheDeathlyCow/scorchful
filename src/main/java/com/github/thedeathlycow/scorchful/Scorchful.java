@@ -71,7 +71,6 @@ public class Scorchful implements ModInitializer {
         SHeatVisions.initialize();
         SEnvironmentProviderTypes.initialize();
         SEntityAttributes.initialize();
-        SPointsOfInterest.initialize();
 
         if (ScorchfulIntegrations.isThirstWasTakenLoaded() && !ServerThirstPlugin.isCustomPluginLoaded()) {
             LOGGER.debug("Applying Thirst Was Taken thirst plugin");
